@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>근처 맛집</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="근처 맛집">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="mapArea">
+    <div id="map"></div>
+    <div id="top">
+      <div id="tabs">
+        <button type="button" data-tab="food">음식점</button>
+        <button type="button" data-tab="cafe">카페</button>
+        <button type="button" data-tab="fav">즐겨찾기</button>
+      </div>
+      <div id="cats"></div>
+    </div>
+    <button type="button" id="research" hidden>이 지역 다시 검색</button>
+    <button type="button" id="home" class="round" aria-label="내 위치로 돌아가기">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>
+    </button>
+  </div>
+  <section id="sheet"></section>
+  <section id="settings" hidden>
+    <form id="keyForm">
+      <h1>구글 API 키</h1>
+      <p>키는 이 폰에만 저장되고, 구글 외의 다른 곳으로 보내지 않아요.</p>
+      <label for="keyInput">API 키</label>
+      <input id="keyInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza로 시작하는 글자">
+      <p id="keyError" role="alert"></p>
+      <button type="submit" class="primary">저장하고 시작하기</button>
+      <button type="button" id="settingsClose">닫기</button>
+      <div id="usage"></div>
+    </form>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
