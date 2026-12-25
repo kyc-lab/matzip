@@ -27,7 +27,11 @@ h1{margin:0;font-size:20px;line-height:1.3;font-weight:800}
 .me::after{content:'';width:18px;height:18px;border-radius:50%;background:#1f6fd6;border:3px solid #fff;box-sizing:content-box;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 #sheet{flex:none;display:flex;flex-direction:column;background:#fff;box-shadow:0 -3px 14px rgba(50,30,10,.14);position:relative;padding-bottom:env(safe-area-inset-bottom)}
 #sheet.list{height:38%}#sheet.list.big{height:68%}
-.head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 8px 20px}
+.head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 8px 0 20px}
+.head>.text{margin-top:-8px}
+.sorts{display:flex;gap:16px}
+.sorts button{height:44px;font-size:14px;font-weight:700;color:#6b6058}
+.sorts button[aria-pressed=true]{color:#221c17;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .muted{font-size:13px;line-height:1.5;color:#6b6058}
 .text{height:44px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:700;color:#51473f;white-space:nowrap}
 .rows{flex:1 1 0;min-height:0;overflow-y:auto;padding:0 20px 14px}

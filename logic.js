@@ -55,6 +55,8 @@ export function makeStore(storage) {
     },
     key: () => read('key', ''),
     setKey: (k) => write('key', k),
+    sort: () => read('sort', 'near'),
+    setSort: (v) => write('sort', v),
     favs: () => read('favs', []),
     toggleFav(id) {
       const f = read('favs', []);

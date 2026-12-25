@@ -44,7 +44,8 @@ function visible() {
   let list = ids.map((id) => known.get(id)).filter(Boolean);
   if (s.tab === 'food') list = list.filter((p) => !isCafe(p) && (s.cat === '전체' || category(p) === s.cat || s.food.more[s.cat]?.includes(p.id)));
   list = list.map((p) => ({ ...p, m: s.me ? meters(s.me, p) : null }));
-  return s.me ? list.sort((a, b) => a.m - b.m) : list;
+  const near = (a, b) => s.me ? a.m - b.m : 0;
+  return list.sort(store.sort() === 'reviews' ? (a, b) => b.reviews - a.reviews || near(a, b) : near);
 }
 
 async function run(tab, moreCat) {
@@ -134,6 +135,9 @@ function detailView(p) {
   return box;
 }
 
+const sortButton = (key, label) => el('button', { type: 'button', 'aria-pressed': store.sort() === key,
+  onclick: () => { store.setSort(key); render(); } }, label);
+
 function listView(list) {
   const fav = s.tab === 'fav', t = s[s.tab], filtered = s.tab === 'food' && s.cat !== '전체';
   const what = s.tab === 'food' ? (filtered ? s.cat : '음식점') : '카페';
@@ -157,10 +161,10 @@ function listView(list) {
   else if (!s.located && !fav && !t.at) msg('내 위치를 알 수 없어요. 폰 설정에서 위치 권한을 허용하거나, 지도를 옮긴 뒤 "이 지역 다시 검색"을 눌러 주세요.');
   else if (!list.length) msg(fav ? '아직 저장한 곳이 없어요. 마음에 드는 가게의 별을 눌러 보세요.' : '이 근처에는 조건에 맞는 곳이 없어요. 지도를 옮겨 다시 검색해 보세요.');
   if (!t.busy && !t.error && filtered && t.at && MORE[s.cat] && !t.more[s.cat]) button(s.cat + ' 더 찾기', () => run('food', s.cat));
-  rows.append(el('div', { className: 'foot muted' }, '정보 출처: Google Maps', el('button', { type: 'button', className: 'text', onclick: () => openSettings() }, '설정')));
+  rows.append(el('div', { className: 'foot muted' }, (fav ? '' : '구글 평점 4.0 이상, ') + '정보 출처: Google Maps', el('button', { type: 'button', className: 'text', onclick: () => openSettings() }, '설정')));
   return [el('div', { className: 'head' },
     el('div', {}, el('h1', {}, (fav ? '즐겨찾기 ' : near + what + ' ') + list.length + '곳'),
-      el('div', { className: 'muted' }, fav ? '저장한 음식점과 카페, 가까운 순' : '구글 평점 4.0 이상, 가까운 순')),
+      el('div', { className: 'sorts', role: 'group', 'aria-label': '정렬' }, sortButton('near', '가까운 순'), sortButton('reviews', '리뷰 많은 순'))),
     el('button', { type: 'button', className: 'text', onclick: () => { s.big = !s.big; render(); } }, s.big ? '지도 보기' : '목록 펼치기')), rows];
 }
 
@@ -174,10 +178,10 @@ function render() {
   if (sheet.dataset.view === 'list') sheet.dataset.scroll = scroll;
   sheet.className = hit ? '' : 'list' + (s.big ? ' big' : '');
   sheet.replaceChildren(...(hit ? [detailView(hit)] : listView(list)));
-  const same = sheet.dataset.of === s.tab + s.cat;
+  const of = s.tab + s.cat + store.sort(), same = sheet.dataset.of === of;
   if (!hit && same) sheet.querySelector('.rows').scrollTop = sheet.dataset.scroll || 0;
   sheet.dataset.view = hit ? 'detail' : 'list';
-  sheet.dataset.of = s.tab + s.cat;
+  sheet.dataset.of = of;
   if (!gmap) return;
   const pins = list.map((p) => {
     const on = p.id === s.sel;
